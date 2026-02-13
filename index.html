@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mujahid Husain | Portfolio</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Background -->
+  <div class="bg-gradient"></div>
+
+  <!-- Scroll To Top Button -->
+  <button class="scroll-top" id="scrollTopBtn">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Navbar -->
+  <header>
+    <nav>
+      <h2 class="logo">Mujahid<span>.</span></h2>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active nav-item">Home</a></li>
+        <li><a href="#education" class="nav-item">Education</a></li>
+        <li><a href="#projects" class="nav-item">Projects</a></li>
+        <li><a href="#contact" class="nav-item">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Hamburger -->
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="hero-left reveal">
+      <h1>Hi, I'm <span>Mujahid</span></h1>
+
+      <h2 class="subtitle">
+        I build <span class="typing"></span>
+      </h2>
+
+      <p>
+        A passionate Frontend Developer creating premium websites with smooth animations,
+        clean UI/UX and modern design. I focus on responsive layouts and professional
+        user experiences.
+      </p>
+
+      <div class="btn-row">
+        <button class="btn primary" onclick="scrollToContact()">
+          <i class="fa-solid fa-paper-plane"></i> Hire Me
+        </button>
+
+        <button class="btn secondary" onclick="scrollToProjects()">
+          <i class="fa-solid fa-code"></i> View Work
+        </button>
+      </div>
+
+      <div class="social-icons">
+        <a target="_blank" href="https://github.com/husain-tech0"><i class="fa-brands fa-github"></i></a>
+        <a target="_blank" href="https://www.linkedin.com/in/mujahid-husain-450387321"><i class="fa-brands fa-linkedin"></i></a>
+        <a target="_blank" href="https://www.instagram.com/mujahidhusain710"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+
+    <div class="hero-right reveal">
+      <div class="photo-card">
+        <img src="./WhatsApp Image 2026-02-11 at 9.39.25 PM.jpeg" alt="Profile" />
+        <div class="photo-glow"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education" class="education">
+    <h1 class="section-title reveal">Education</h1>
+
+    <div class="edu-grid">
+      <div class="glass-card reveal">
+        <h2><i class="fa-solid fa-school"></i> High School</h2>
+        <p>ST PAULS INTER COLLEGE</p>
+      </div>
+
+      <div class="glass-card reveal">
+        <h2><i class="fa-solid fa-graduation-cap"></i> Intermediate</h2>
+        <p>ST PAULS INTER COLLEGE</p>
+      </div>
+
+      <div class="glass-card reveal">
+        <h2><i class="fa-solid fa-building-columns"></i> University</h2>
+        <p>INVERTIS UNIVERSITY BAREILLY</p>
+      </div>
+
+      <div class="glass-card reveal">
+        <h2><i class="fa-solid fa-laptop-code"></i> Currently</h2>
+        <p>BTECH CSE (2ND YEAR)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="projects">
+    <h1 class="section-title reveal">Projects</h1>
+
+    <!-- Filter Buttons -->
+    <div class="filter-buttons reveal">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="web">Web</button>
+      <button class="filter-btn" data-filter="ui">UI</button>
+      <button class="filter-btn" data-filter="nlp">NLP</button>
+    </div>
+
+    <div class="project-grid">
+      <div class="project-card reveal" data-category="web"
+        onclick="openModal('Portfolio Website','Modern responsive portfolio website with premium UI animations.')">
+        <h2><i class="fa-solid fa-globe"></i> Portfolio Website</h2>
+      </div>
+
+      <div class="project-card reveal" data-category="nlp"
+        onclick="openModal('Auto Correct Keyboard','NLP based smart auto correct keyboard with suggestions.')">
+        <h2><i class="fa-solid fa-keyboard"></i> Auto Correct Keyboard</h2>
+      </div>
+
+      <div class="project-card reveal" data-category="ui"
+        onclick="openModal('Login UI','Glassmorphism login page UI with modern hover effects.')">
+        <h2><i class="fa-solid fa-lock"></i> Login UI</h2>
+      </div>
+
+      <div class="project-card reveal" data-category="ui"
+        onclick="openModal('Weather UI','Weather app UI frontend with premium layout and design.')">
+        <h2><i class="fa-solid fa-cloud-sun"></i> Weather UI</h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <button class="close-btn" onclick="closeModal()">✖</button>
+      <h2 id="modalTitle"></h2>
+      <p id="modalDesc"></p>
+      <a href="#" class="modal-btn" target="_blank">Visit Project</a>
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <h1 class="section-title reveal">Contact <span>Me</span></h1>
+
+    <div class="contact-box reveal">
+      <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+
+        <div class="row">
+          <input type="text" name="name" placeholder="Full Name" required />
+          <input type="email" name="email" placeholder="Email Address" required />
+        </div>
+
+        <div class="row">
+          <input type="text" name="phone" placeholder="Phone Number" required />
+          <input type="text" name="subject" placeholder="Subject" required />
+        </div>
+
+        <textarea name="message" placeholder="Your Message..." required></textarea>
+
+        <button type="submit" class="btn primary">
+          <i class="fa-solid fa-paper-plane"></i> Send Message
+        </button>
+      </form>
+    </div>
+
+    <footer>
+      <p>Mujahid Husain Portfolio</p>
+    </footer>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
